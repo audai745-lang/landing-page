@@ -7,108 +7,267 @@
   <script src="https://cdn.tailwindcss.com"></script>
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
   <style>
-    body { font-family: 'Cairo', sans-serif; scroll-behavior: smooth; }
-    .tab-btn.active { background-color: #1d4ed8; color: #ffffff; border-color: #1d4ed8; }
+    :root { --primary: #1d4ed8; --emerald: #059669; --dark: #0f172a; }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: 'Cairo', system-ui, sans-serif; background: #f8fafc; color: #1e293b; min-height: 100vh; display: flex; flex-direction: column; }
+    .hidden { display: none !important; }
+    .topbar { background: #020617; color: #fff; position: sticky; top: 0; z-index: 50; border-bottom: 1px solid #1e293b; padding: 12px 16px; }
+    .topbar-inner { max-width: 1280px; margin: 0 auto; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+    .nav-tabs { display: flex; flex-wrap: wrap; gap: 8px; }
+    .tab-btn { background: transparent; color: #e2e8f0; border: 1px solid #334155; padding: 8px 14px; border-radius: 12px; font-weight: 700; font-size: 14px; cursor: pointer; }
+    .tab-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .wa-btn { background: var(--emerald); color: #fff; text-decoration: none; padding: 9px 16px; border-radius: 12px; font-weight: 800; font-size: 14px; border: 0; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; }
+    .wrap { flex: 1; max-width: 1280px; width: 100%; margin: 0 auto; padding: 32px 16px; }
+    .hero { background: linear-gradient(135deg, #1e3a8a, #0f172a); color: #fff; border-radius: 24px; padding: 36px; margin-bottom: 24px; }
+    .card { background: #fff; border: 1px solid #e2e8f0; border-radius: 20px; padding: 24px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; }
+    .btn-dark { background: #0f172a; color: #fff; border: 0; padding: 10px 14px; border-radius: 12px; font-weight: 700; cursor: pointer; width: 100%; }
+    .btn-primary { background: var(--primary); color: #fff; border: 0; padding: 10px 14px; border-radius: 12px; font-weight: 700; cursor: pointer; width: 100%; }
+    .modal-backdrop { position: fixed; inset: 0; background: rgba(0,0,0,.55); z-index: 100; display: flex; justify-content: flex-end; }
+    .modal-panel { background: #fff; width: 100%; max-width: 400px; height: 100%; padding: 24px; display: flex; flex-direction: column; }
+    .modal-items { flex: 1; overflow-y: auto; padding: 16px 0; display: flex; flex-direction: column; gap: 10px; }
+    .debug-bar { background: #fef3c7; color: #92400e; border: 1px solid #f59e0b; padding: 10px 14px; border-radius: 12px; margin-bottom: 16px; font-size: 13px; }
   </style>
 </head>
-<body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col">
+<body>
 
-  <!-- الشريط العلوي والتنقل بين الصفحات الست -->
-  <header class="bg-slate-950 text-white sticky top-0 z-50 border-b border-slate-800">
-    <div class="max-w-7xl mx-auto px-4 py-3 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
-      <div class="flex items-center justify-between">
-        <div>
-          <span class="text-xl font-extrabold tracking-tight text-blue-400">استوديو الويب</span>
-          <p class="text-xs text-slate-400">معرض تفاعلي يضم 6 نماذج قابلة للتخصيص</p>
-        </div>
-        <a id="wa-header" href="#" target="_blank" rel="noopener noreferrer"
-           class="lg:hidden bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold px-3 py-2 rounded-lg">
-          واتساب مباشر
-        </a>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div>
+        <div style="font-size:20px;font-weight:800;color:#60a5fa;">استوديو الويب</div>
+        <div style="font-size:12px;color:#94a3b8;">معرض تفاعلي يضم 6 نماذج • واتساب 00962786645862</div>
       </div>
 
-      <nav class="flex items-center gap-2 overflow-x-auto pb-1 lg:pb-0 text-sm" aria-label="أقسام المعرض">
-        <button data-page="landing" class="tab-btn active shrink-0 px-3.5 py-2 rounded-xl border border-slate-700 font-semibold transition">صفحة هبوط</button>
-        <button data-page="portfolio" class="tab-btn shrink-0 px-3.5 py-2 rounded-xl border border-slate-700 font-semibold transition">بورتفوليو</button>
-        <button data-page="docs" class="tab-btn shrink-0 px-3.5 py-2 rounded-xl border border-slate-700 font-semibold transition">توثيق تقني</button>
-        <button data-page="frontend" class="tab-btn shrink-0 px-3.5 py-2 rounded-xl border border-slate-700 font-semibold transition">واجهة ثابتة</button>
-        <button data-page="website" class="tab-btn shrink-0 px-3.5 py-2 rounded-xl border border-slate-700 font-semibold transition">موقع إلكتروني</button>
-        <button data-page="store" class="tab-btn shrink-0 px-3.5 py-2 rounded-xl border border-slate-700 font-semibold transition">متجر إلكتروني</button>
+      <nav class="nav-tabs" aria-label="أقسام المعرض">
+        <button type="button" class="tab-btn active" data-page="landing" onclick="switchPage('landing')">صفحة هبوط</button>
+        <button type="button" class="tab-btn" data-page="portfolio" onclick="switchPage('portfolio')">بورتفوليو</button>
+        <button type="button" class="tab-btn" data-page="docs" onclick="switchPage('docs')">توثيق تقني</button>
+        <button type="button" class="tab-btn" data-page="frontend" onclick="switchPage('frontend')">واجهة ثابتة</button>
+        <button type="button" class="tab-btn" data-page="website" onclick="switchPage('website')">موقع إلكتروني</button>
+        <button type="button" class="tab-btn" data-page="store" onclick="switchPage('store')">متجر إلكتروني</button>
       </nav>
 
-      <a id="wa-desktop" href="#" target="_blank" rel="noopener noreferrer"
-         class="hidden lg:inline-flex items-center gap-2 bg-emerald-600 hover:bg-emerald-500 text-white text-sm font-bold px-4 py-2 rounded-xl shrink-0 transition">
+      <a class="wa-btn" href="https://wa.me/962786645862?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D8%8C%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%A7%D8%B1%20%D8%B9%D9%86%20%D8%A7%D9%84%D8%AE%D8%AF%D9%85%D8%A7%D8%AA" target="_blank" rel="noopener noreferrer">
         تواصل واتساب
       </a>
     </div>
   </header>
 
-  <!-- المحتوى المتغير لكل صفحة -->
-  <main class="flex-1 max-w-7xl w-full mx-auto px-4 py-10">
+  <main class="wrap">
+    <div id="js-status" class="debug-bar hidden"></div>
 
     <!-- 1. صفحة هبوط -->
-    <section id="page-landing" class="page-view space-y-10">
-      <div class="bg-gradient-to-l from-blue-900 via-blue-800 to-slate-900 text-white rounded-3xl p-8 md:p-14 shadow-lg">
-        <span class="inline-block bg-blue-500/20 border border-blue-400/40 text-blue-200 text-xs font-bold px-3 py-1 rounded-full">النموذج 1 من 6 • Landing Page</span>
-        <h1 class="text-3xl md:text-5xl font-extrabold mt-4 leading-tight">صفحة هبوط مصممة لتحويل الزوار إلى عملاء</h1>
-        <p class="text-slate-200 mt-4 max-w-2xl text-lg leading-relaxed">
-          تُستخدم لإطلاق منتج، الترويج لخدمة موسمية، أو استقبال حجوزات الحملات الإعلانية على ميتا وتيك توك وجوجل دون تشتيت الزائر.
-        </p>
-        <div class="mt-7 flex flex-wrap gap-3">
-          <button onclick="openWhatsApp('مرحباً، أرغب بطلب صفحة هبوط احترافية مشابهة للنموذج المعروض.')"
-                  class="bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold px-6 py-3 rounded-xl transition">
-            اطلب هذا النموذج عبر واتساب
-          </button>
-          <button onclick="switchPage('store')"
-                  class="bg-white/10 hover:bg-white/20 text-white font-bold px-6 py-3 rounded-xl transition">
-            استعرض نموذج المتجر
-          </button>
+    <section id="page-landing" class="page-view">
+      <div class="hero">
+        <div style="font-size:12px;opacity:.85;">النموذج 1 من 6 • Landing Page</div>
+        <h1 style="font-size:36px;margin:10px 0;">صفحة هبوط مصممة لتحويل الزوار إلى عملاء</h1>
+        <p style="max-width:680px;line-height:1.7;opacity:.92;">تُستخدم لإطلاق منتج أو خدمة مع أزرار تواصل مباشرة على واتساب.</p>
+        <div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:20px;">
+          <a class="wa-btn" href="https://wa.me/962786645862?text=%D8%A3%D8%B1%D8%BA%D8%A8%20%D8%A8%D8%B7%D9%84%D8%A8%20%D8%B5%D9%81%D8%AD%D8%A9%20%D9%87%D8%A8%D9%88%D8%B7" target="_blank" rel="noopener noreferrer">اطلب صفحة هبوط</a>
+          <button type="button" class="tab-btn active" onclick="switchPage('store')">افتح المتجر الإلكتروني ←</button>
         </div>
       </div>
-
-      <div class="grid md:grid-cols-3 gap-6">
-        <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm">
-          <h2 class="text-lg font-bold text-blue-800 mb-2">ماذا يمكن عمله هنا؟</h2>
-          <ul class="text-sm text-slate-600 space-y-2 list-disc list-inside">
-            <li>عرض عرض ترويجي واحد بوضوح مع عدّاد أو زر شراء مباشر.</li>
-            <li>دمج آراء العملاء والأسئلة الشائعة لإزالة التردد.</li>
-            <li>إرسال الطلبات فوراً إلى واتساب أو جدول بيانات.</li>
-          </ul>
-        </div>
-        <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm">
-          <h2 class="text-lg font-bold text-blue-800 mb-2">الباقة الأساسية</h2>
-          <p class="text-3xl font-extrabold text-slate-900 my-2">50 د.أ</p>
-          <p class="text-sm text-slate-600 mb-4">تصميم متجاوب + ربط واتساب + سرعة تحميل عالية.</p>
-          <button onclick="openWhatsApp('أرغب بحجز الباقة الأساسية لصفحة الهبوط (50 د.أ).')" class="w-full bg-slate-900 text-white py-2.5 rounded-xl font-bold text-sm">احجز الباقة</button>
-        </div>
-        <div class="bg-white p-6 rounded-2xl border-2 border-blue-700 shadow-sm">
-          <h2 class="text-lg font-bold text-blue-800 mb-2">الباقة الاحترافية</h2>
-          <p class="text-3xl font-extrabold text-slate-900 my-2">100 د.أ</p>
-          <p class="text-sm text-slate-600 mb-4">صفحة هبوط مخصصة + أقسام مقارنة + تجهيز للنشر على GitHub Pages.</p>
-          <button onclick="openWhatsApp('أرغب بحجز الباقة الاحترافية لصفحة الهبوط (100 د.أ).')" class="w-full bg-blue-700 text-white py-2.5 rounded-xl font-bold text-sm">احجز الباقة</button>
-        </div>
+      <div class="grid-3">
+        <div class="card"><h3>الباقة الأساسية</h3><p style="font-size:28px;font-weight:800;">50 د.أ</p><button type="button" class="btn-dark" onclick="openWaMsg('حجز باقة صفحة الهبوط الأساسية 50 د.أ')">احجز</button></div>
+        <div class="card"><h3>الباقة الاحترافية</h3><p style="font-size:28px;font-weight:800;">100 د.أ</p><button type="button" class="btn-primary" onclick="openWaMsg('حجز باقة صفحة الهبوط الاحترافية 100 د.أ')">احجز</button></div>
+        <div class="card"><h3>متجر تفاعلي</h3><p style="font-size:28px;font-weight:800;">جاهز</p><button type="button" class="btn-dark" onclick="switchPage('store')">تجربة السلة</button></div>
       </div>
     </section>
 
     <!-- 2. بورتفوليو -->
-    <section id="page-portfolio" class="page-view hidden space-y-10">
-      <div class="bg-white rounded-3xl p-8 md:p-12 border border-slate-200 shadow-sm flex flex-col md:flex-row items-center justify-between gap-8">
-        <div class="space-y-3 max-w-2xl">
-          <span class="text-xs font-bold bg-indigo-100 text-indigo-800 px-3 py-1 rounded-full">النموذج 2 من 6 • Portfolio</span>
-          <h1 class="text-3xl md:text-4xl font-extrabold text-slate-900">بورتفوليو شخصي أو معرض أعمال لمقاول ومستقل</h1>
-          <p class="text-slate-600 leading-relaxed">
-            يجمع خبراتك، المشاريع المنفذة قبل وبعد، الشهادات، وروابط التواصل في رابط واحد يمكن إرساله للعملاء أو إرفاقه في العروض الفنية.
-          </p>
-          <button onclick="openWhatsApp('مرحباً، أريد تصميم بورتفوليو شخصي لعرض أعمالي وخدماتي.')"
-                  class="bg-indigo-700 hover:bg-indigo-800 text-white font-bold px-6 py-3 rounded-xl transition">
-            اطلب تصميم بورتفوليو
-          </button>
+    <section id="page-portfolio" class="page-view hidden">
+      <div class="card">
+        <span style="font-size:12px;font-weight:700;color:#4338ca;">النموذج 2 من 6 • Portfolio</span>
+        <h1 style="font-size:30px;margin:8px 0;">بورتفوليو شخصي / معرض أعمال</h1>
+        <p style="color:#475569;">يعرض المشاريع، النتائج، والروابط المباشرة للعملاء.</p>
+        <div class="grid-3" style="margin-top:20px;">
+          <div class="card"><h4>عزل أسطح ومقاولات</h4><p style="font-size:14px;color:#64748b;">عرض قبل وبعد مع حاسبة مساحة.</p></div>
+          <div class="card"><h4>مواقع ومتاجر</h4><p style="font-size:14px;color:#64748b;">روابط معاينة حية على GitHub Pages.</p></div>
+          <div class="card"><h4>تواصل فوري</h4><button type="button" class="btn-primary" onclick="openWaMsg('أريد تصميم بورتفوليو شخصي')">اطلب بورتفوليو</button></div>
         </div>
-        <div class="w-36 h-36 rounded-3xl bg-gradient-to-br from-indigo-600 to-blue-500 text-white flex items-center justify-center text-5xl font-extrabold shrink-0">
-          CV
+      </div>
+    </section>
+
+    <!-- 3. توثيق تقني -->
+    <section id="page-docs" class="page-view hidden">
+      <div class="card grid-2">
+        <div>
+          <span style="font-size:12px;font-weight:700;color:#047857;">النموذج 3 من 6 • Docs</span>
+          <h1 style="font-size:30px;margin:8px 0;">توثيق تقني تفاعلي</h1>
+          <div style="display:flex;flex-direction:column;gap:8px;margin-top:14px;">
+            <button type="button" class="btn-dark" onclick="setDoc('البدء السريع','ارفع index.html إلى GitHub وفعّل Pages.','git add index.html && git commit -m init')">1. البدء السريع</button>
+            <button type="button" class="btn-dark" onclick="setDoc('ربط واتساب','استخدم wa.me مع encodeURIComponent.','https://wa.me/962786645862?text=...')">2. ربط واتساب</button>
+          </div>
+        </div>
+        <div style="background:#0f172a;color:#e2e8f0;border-radius:16px;padding:20px;">
+          <h3 id="doc-t" style="color:#34d399;margin-top:0;">البدء السريع</h3>
+          <p id="doc-d" style="font-size:14px;">ارفع index.html إلى GitHub وفعّل Pages.</p>
+          <pre id="doc-c" dir="ltr" style="background:#020617;color:#93c5fd;padding:12px;border-radius:10px;overflow:auto;">git add index.html && git commit -m init</pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. واجهة ثابتة -->
+    <section id="page-frontend" class="page-view hidden">
+      <div class="card">
+        <span style="font-size:12px;font-weight:700;color:#b45309;">النموذج 4 من 6 • Static UI</span>
+        <h1 style="font-size:30px;margin:8px 0;">واجهة أمامية ثابتة (لوحة متابعة)</h1>
+        <div class="grid-3" style="margin-top:16px;">
+          <div class="card"><div>الزيارات</div><div style="font-size:28px;font-weight:800;">12,450</div></div>
+          <div class="card"><div>الطلبات</div><div style="font-size:28px;font-weight:800;color:#1d4ed8;">84</div></div>
+          <div class="card"><div>التحويل</div><div style="font-size:28px;font-weight:800;color:#059669;">4.2%</div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. موقع إلكتروني -->
+    <section id="page-website" class="page-view hidden">
+      <div class="card grid-2">
+        <div>
+          <span style="font-size:12px;font-weight:700;color:#6d28d9;">النموذج 5 من 6 • Website</span>
+          <h1 style="font-size:30px;margin:8px 0;">موقع إلكتروني تعريفي</h1>
+          <p style="color:#475569;">أقسام متعددة + نموذج طلب عرض سعر يرسل مباشرة إلى واتساب.</p>
+        </div>
+        <form onsubmit="sendSiteForm(event)" style="display:flex;flex-direction:column;gap:10px;">
+          <input id="site-name" required placeholder="اسم الشركة أو المشروع" style="padding:12px;border:1px solid #cbd5e1;border-radius:10px;" />
+          <input id="site-pages" required placeholder="عدد الصفحات المطلوبة" style="padding:12px;border:1px solid #cbd5e1;border-radius:10px;" />
+          <button type="submit" class="wa-btn">إرسال الطلب لواتساب</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- 6. متجر إلكتروني -->
+    <section id="page-store" class="page-view hidden">
+      <div class="card" style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;margin-bottom:20px;">
+        <div>
+          <span style="font-size:12px;font-weight:700;color:#4338ca;">النموذج 6 من 6 • Storefront UI</span>
+          <h1 style="font-size:28px;margin:6px 0;color:#4338ca;">متجرنا — واجهة متجر إلكتروني تفاعلية</h1>
+        </div>
+        <button type="button" class="btn-primary" style="width:auto;padding:12px 20px;" onclick="toggleStoreCart()">
+          السلة (<span id="store-cart-count">0</span>)
+        </button>
+      </div>
+
+      <div class="grid-3">
+        <div class="card">
+          <div style="height:120px;background:#e2e8f0;border-radius:12px;display:flex;align-items:center;justify-content:center;margin-bottom:12px;">صورة المنتج 1</div>
+          <h3>منتج مميز الأول</h3>
+          <p style="font-weight:800;color:#4338ca;">25 د.أ</p>
+          <button type="button" class="btn-dark" onclick="addToStoreCart('منتج مميز الأول', 25)">إضافة للسلة</button>
+        </div>
+        <div class="card">
+          <div style="height:120px;background:#e2e8f0;border-radius:12px;display:flex;align-items:center;justify-content:center;margin-bottom:12px;">صورة المنتج 2</div>
+          <h3>منتج مميز الثاني</h3>
+          <p style="font-weight:800;color:#4338ca;">40 د.أ</p>
+          <button type="button" class="btn-dark" onclick="addToStoreCart('منتج مميز الثاني', 40)">إضافة للسلة</button>
+        </div>
+        <div class="card">
+          <div style="height:120px;background:#e2e8f0;border-radius:12px;display:flex;align-items:center;justify-content:center;margin-bottom:12px;">صورة المنتج 3</div>
+          <h3>منتج مميز الثالث</h3>
+          <p style="font-weight:800;color:#4338ca;">60 د.أ</p>
+          <button type="button" class="btn-dark" onclick="addToStoreCart('منتج مميز الثالث', 60)">إضافة للسلة</button>
         </div>
       </div>
 
-      <div class="grid md:grid-cols-2 gap-6">
-        <div class="bg-white p-6 rounded-2xl border border-slate-200">
-          <h2 class="text-lg font-bold text-slate-900 mb-3">ماذا يمكن عمله في البورتفوليو؟</h2>
+      <div id="store-cart-modal" class="modal-backdrop hidden">
+        <div class="modal-panel">
+          <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #e2e8f0;padding-bottom:12px;">
+            <h3 style="margin:0;">سلة المشتريات</h3>
+            <button type="button" onclick="toggleStoreCart()" style="border:0;background:none;font-size:24px;cursor:pointer;">×</button>
+          </div>
+          <div id="store-cart-items" class="modal-items"><div style="color:#94a3b8;">السلة فارغة حالياً.</div></div>
+          <div style="border-top:1px solid #e2e8f0;padding-top:14px;">
+            <div style="display:flex;justify-content:space-between;font-weight:800;font-size:18px;margin-bottom:12px;">
+              <span>الإجمالي:</span>
+              <span id="store-cart-total">0 د.أ</span>
+            </div>
+            <button type="button" class="wa-btn" style="width:100%;" onclick="checkoutStoreCart()">إتمام الطلب عبر واتساب</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer style="background:#020617;color:#94a3b8;text-align:center;padding:18px;font-size:14px;">
+    © 2026 استوديو الويب • واتساب: 00962786645862
+  </footer>
+
+  <script>
+    const WA_PHONE = '962786645862';
+
+    window.addEventListener('error', function (e) {
+      const box = document.getElementById('js-status');
+      box.classList.remove('hidden');
+      box.textContent = 'تنبيه برمجي: ' + (e.message || 'حدث خطأ في السكربت');
+    });
+
+    function openWaMsg(text) {
+      window.open('https://wa.me/' + WA_PHONE + '?text=' + encodeURIComponent(text), '_blank', 'noopener,noreferrer');
+    }
+
+    function switchPage(pageKey) {
+      document.querySelectorAll('.tab-btn[data-page]').forEach(function (btn) {
+        btn.classList.toggle('active', btn.dataset.page === pageKey);
+      });
+      document.querySelectorAll('.page-view').forEach(function (sec) {
+        sec.classList.toggle('hidden', sec.id !== 'page-' + pageKey);
+      });
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function setDoc(t, d, c) {
+      document.getElementById('doc-t').textContent = t;
+      document.getElementById('doc-d').textContent = d;
+      document.getElementById('doc-c').textContent = c;
+    }
+
+    function sendSiteForm(e) {
+      e.preventDefault();
+      const name = document.getElementById('site-name').value.trim();
+      const pages = document.getElementById('site-pages').value.trim();
+      openWaMsg('طلب موقع إلكتروني:\nالجهة: ' + name + '\nالصفحات: ' + pages);
+    }
+
+    let storeCart = [];
+    function toggleStoreCart() {
+      document.getElementById('store-cart-modal').classList.toggle('hidden');
+    }
+    function addToStoreCart(name, price) {
+      storeCart.push({ name: name, price: price });
+      renderStoreCart();
+    }
+    function removeFromStoreCart(i) {
+      storeCart.splice(i, 1);
+      renderStoreCart();
+    }
+    function renderStoreCart() {
+      document.getElementById('store-cart-count').textContent = storeCart.length;
+      const items = document.getElementById('store-cart-items');
+      if (!storeCart.length) {
+        items.innerHTML = '<div style="color:#94a3b8;">السلة فارغة حالياً.</div>';
+        document.getElementById('store-cart-total').textContent = '0 د.أ';
+        return;
+      }
+      let total = 0;
+      items.innerHTML = storeCart.map(function (it, idx) {
+        total += it.price;
+        return '<div style="display:flex;justify-content:space-between;align-items:center;background:#f8fafc;padding:10px;border-radius:10px;border:1px solid #e2e8f0;">' +
+          '<div><div style="font-weight:700;">' + it.name + '</div><div style="font-size:12px;color:#4338ca;">' + it.price + ' د.أ</div></div>' +
+          '<button type="button" onclick="removeFromStoreCart(' + idx + ')" style="border:0;background:none;color:#dc2626;font-weight:700;cursor:pointer;">حذف</button>' +
+          '</div>';
+      }).join('');
+      document.getElementById('store-cart-total').textContent = total + ' د.أ';
+    }
+    function checkoutStoreCart() {
+      if (!storeCart.length) {
+        alert('أضف منتجاً واحداً على الأقل قبل إتمام الطلب.');
+        return;
+      }
+      const total = storeCart.reduce(function (s, it) { return s + it.price; }, 0);
+      const lines = storeCart.map(function (it, idx) { return (idx + 1) + '. ' + it.name + ' - ' + it.price + ' د.أ'; }).join('\n');
+      openWaMsg('طلب جديد من المتجر:\n' + lines + '\nالإجمالي: ' + total + ' د.أ');
+    }
+  </script>
+</body>
+</html>
