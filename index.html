@@ -1,286 +1,524 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="ar" dir="rtl" class="scroll-smooth">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>معرض الحلول الرقمية | نماذج جاهزة للعملاء</title>
+  <title>سولت تك | SaltTech Solutions</title>
   <script src="https://cdn.tailwindcss.com"></script>
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              500: '#3b82f6',
+              600: '#2563eb',
+              700: '#1d4ed8',
+            }
+          }
+        }
+      }
+    }
+  </script>
   <style>
-    :root { --primary: #1d4ed8; --emerald: #059669; --dark: #0f172a; }
-    * { box-sizing: border-box; }
-    body { margin: 0; font-family: 'Cairo', system-ui, sans-serif; background: #f8fafc; color: #1e293b; min-height: 100vh; display: flex; flex-direction: column; }
-    .hidden { display: none !important; }
-    .topbar { background: #020617; color: #fff; position: sticky; top: 0; z-index: 50; border-bottom: 1px solid #1e293b; padding: 12px 16px; }
-    .topbar-inner { max-width: 1280px; margin: 0 auto; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
-    .nav-tabs { display: flex; flex-wrap: wrap; gap: 8px; }
-    .tab-btn { background: transparent; color: #e2e8f0; border: 1px solid #334155; padding: 8px 14px; border-radius: 12px; font-weight: 700; font-size: 14px; cursor: pointer; }
-    .tab-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
-    .wa-btn { background: var(--emerald); color: #fff; text-decoration: none; padding: 9px 16px; border-radius: 12px; font-weight: 800; font-size: 14px; border: 0; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; }
-    .wrap { flex: 1; max-width: 1280px; width: 100%; margin: 0 auto; padding: 32px 16px; }
-    .hero { background: linear-gradient(135deg, #1e3a8a, #0f172a); color: #fff; border-radius: 24px; padding: 36px; margin-bottom: 24px; }
-    .card { background: #fff; border: 1px solid #e2e8f0; border-radius: 20px; padding: 24px; }
-    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px; }
-    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; }
-    .btn-dark { background: #0f172a; color: #fff; border: 0; padding: 10px 14px; border-radius: 12px; font-weight: 700; cursor: pointer; width: 100%; }
-    .btn-primary { background: var(--primary); color: #fff; border: 0; padding: 10px 14px; border-radius: 12px; font-weight: 700; cursor: pointer; width: 100%; }
-    .modal-backdrop { position: fixed; inset: 0; background: rgba(0,0,0,.55); z-index: 100; display: flex; justify-content: flex-end; }
-    .modal-panel { background: #fff; width: 100%; max-width: 400px; height: 100%; padding: 24px; display: flex; flex-direction: column; }
-    .modal-items { flex: 1; overflow-y: auto; padding: 16px 0; display: flex; flex-direction: column; gap: 10px; }
-    .debug-bar { background: #fef3c7; color: #92400e; border: 1px solid #f59e0b; padding: 10px 14px; border-radius: 12px; margin-bottom: 16px; font-size: 13px; }
+    body[dir="rtl"] { font-family: 'Cairo', sans-serif; }
+    body[dir="ltr"] { font-family: 'Inter', sans-serif; }
+    .glass {
+      background: rgba(15, 23, 42, 0.72);
+      backdrop-filter: blur(14px);
+    }
+    .tab-btn.active {
+      background: #2563eb;
+      color: #fff;
+      border-color: #2563eb;
+    }
   </style>
 </head>
-<body>
+<body dir="rtl" class="bg-slate-950 text-slate-100 antialiased selection:bg-blue-600 selection:text-white">
 
-  <header class="topbar">
-    <div class="topbar-inner">
-      <div>
-        <div style="font-size:20px;font-weight:800;color:#60a5fa;">استوديو الويب</div>
-        <div style="font-size:12px;color:#94a3b8;">معرض تفاعلي </div>
-      </div>
+  <!-- Navbar -->
+  <header class="sticky top-0 z-50 glass border-b border-slate-800/80">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+      <a href="#home" data-route="home" class="flex items-center gap-2.5 font-extrabold text-lg tracking-tight">
+        <span class="w-9 h-9 rounded-xl bg-gradient-to-tr from-blue-600 to-cyan-400 flex items-center justify-center text-slate-950 font-black">ST</span>
+        <span id="brand-name">سولت تك</span>
+      </a>
 
-      <nav class="nav-tabs" aria-label="أقسام المعرض">
-        <button type="button" class="tab-btn active" data-page="landing" onclick="switchPage('landing')">صفحة هبوط</button>
-        <button type="button" class="tab-btn" data-page="portfolio" onclick="switchPage('portfolio')">بورتفوليو</button>
-        <button type="button" class="tab-btn" data-page="docs" onclick="switchPage('docs')">توثيق تقني</button>
-        <button type="button" class="tab-btn" data-page="frontend" onclick="switchPage('frontend')">واجهة ثابتة</button>
-        <button type="button" class="tab-btn" data-page="website" onclick="switchPage('website')">موقع إلكتروني</button>
-        <button type="button" class="tab-btn" data-page="store" onclick="switchPage('store')">متجر إلكتروني</button>
+      <nav class="hidden md:flex items-center gap-6 text-sm font-semibold text-slate-300">
+        <button data-route="home" class="nav-link hover:text-white transition" data-i18n="nav_home">الرئيسية</button>
+        <button data-route="services" class="nav-link hover:text-white transition" data-i18n="nav_services">الخدمات</button>
+        <button data-route="projects" class="nav-link hover:text-white transition" data-i18n="nav_projects">الأعمال</button>
+        <button data-route="about" class="nav-link hover:text-white transition" data-i18n="nav_about">من نحن</button>
+        <button data-route="contact" class="nav-link hover:text-white transition" data-i18n="nav_contact">تواصل معنا</button>
       </nav>
 
-      <a class="wa-btn" href="https://wa.me/962786645862?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D8%8C%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%A7%D8%B1%20%D8%B9%D9%86%20%D8%A7%D9%84%D8%AE%D8%AF%D9%85%D8%A7%D8%AA" target="_blank" rel="noopener noreferrer">
-        تواصل واتساب
-      </a>
+      <div class="flex items-center gap-2">
+        <button id="lang-toggle" class="px-3 py-1.5 rounded-lg border border-slate-700 hover:border-blue-500 text-xs font-bold transition">
+          EN
+        </button>
+        <button data-route="contact" class="px-4 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-500 text-white text-xs sm:text-sm font-bold transition" data-i18n="cta_start">
+          ابدأ مشروعك
+        </button>
+      </div>
     </div>
   </header>
 
-  <main class="wrap">
-    <div id="js-status" class="debug-bar hidden"></div>
-
-    <!-- 1. صفحة هبوط -->
-    <section id="page-landing" class="page-view">
-      <div class="hero">
-        <div style="font-size:12px;opacity:.85;"> Landing Page</div>
-        <h1 style="font-size:36px;margin:10px 0;">صفحة هبوط مصممة لتحويل الزوار إلى عملاء</h1>
-        <p style="max-width:680px;line-height:1.7;opacity:.92;">تُستخدم لإطلاق منتج أو خدمة مع أزرار تواصل مباشرة على واتساب.</p>
-        <div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:20px;">
-          <a class="wa-btn" href="https://wa.me/962786645862?text=%D8%A3%D8%B1%D8%BA%D8%A8%20%D8%A8%D8%B7%D9%84%D8%A8%20%D8%B5%D9%81%D8%AD%D8%A9%20%D9%87%D8%A8%D9%88%D8%B7" target="_blank" rel="noopener noreferrer">اطلب صفحة هبوط</a>
-          <button type="button" class="tab-btn active" onclick="switchPage('store')">افتح المتجر الإلكتروني ←</button>
-        </div>
-      </div>
-      <div class="grid-3">
-        <div class="card"><h3>الباقة الأساسية</h3><p style="font-size:28px;font-weight:800;">50 د.أ</p><button type="button" class="btn-dark" onclick="openWaMsg('حجز باقة صفحة الهبوط الأساسية 50 د.أ')">احجز</button></div>
-        <div class="card"><h3>الباقة الاحترافية</h3><p style="font-size:28px;font-weight:800;">100 د.أ</p><button type="button" class="btn-primary" onclick="openWaMsg('حجز باقة صفحة الهبوط الاحترافية 100 د.أ')">احجز</button></div>
-        <div class="card"><h3>متجر تفاعلي</h3><p style="font-size:28px;font-weight:800;">جاهز</p><button type="button" class="btn-dark" onclick="switchPage('store')">تجربة السلة</button></div>
-      </div>
-    </section>
-
-    <!-- 2. بورتفوليو -->
-    <section id="page-portfolio" class="page-view hidden">
-      <div class="card">
-        <span style="font-size:12px;font-weight:700;color:#4338ca;">Portfolio</span>
-        <h1 style="font-size:30px;margin:8px 0;">بورتفوليو / معرض أعمال</h1>
-        <p style="color:#475569;">يعرض المشاريع، النتائج، والروابط المباشرة للعملاء.</p>
-        <div class="grid-3" style="margin-top:20px;">
-          <div class="card"><h4>عزل أسطح ومقاولات</h4><p style="font-size:14px;color:#64748b;">عرض قبل وبعد مع حاسبة مساحة.</p></div>
-<div class="card">
-  <h4>مواقع ومتاجر</h4>
-  <p style="font-size:14px;color:#64748b;">اختر المشروع للمعاينة الحية على GitHub Pages:</p>
-  <div style="display:flex;flex-direction:column;gap:8px;margin-top:10px;">
-    <a href="https://audai745-lang.github.io/landing-page/" target="_blank" rel="noopener noreferrer" class="btn-primary" style="text-align:center;text-decoration:none;">
-      1. معرض الأعمال وصفحة الهبوط
-    </a>
-    <a href="https://audai745-lang.github.io/-/" target="_blank" rel="noopener noreferrer" class="btn-dark" style="text-align:center;text-decoration:none;">
-      2. متجر طلبك عندك
-
-    </a>
-  </div>
-</div>
-
-          <div class="card"><h4>تواصل فوري</h4><button type="button" class="btn-primary" onclick="openWaMsg('أريد تصميم بورتفوليو شخصي')">اطلب بورتفوليو</button></div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 3. توثيق تقني -->
-    <section id="page-docs" class="page-view hidden">
-      <div class="card grid-2">
-        <div>
-          <span style="font-size:12px;font-weight:700;color:#047857;">Docs</span>
-          <h1 style="font-size:30px;margin:8px 0;">توثيق تقني تفاعلي</h1>
-          <div style="display:flex;flex-direction:column;gap:8px;margin-top:14px;">
-            <button type="button" class="btn-dark" onclick="setDoc('البدء السريع','ارفع index.html إلى  وفعّل Pages.','git add index.html && git commit -m init')">1. البدء السريع</button>
-            <button type="button" class="btn-dark" onclick="setDoc('ربط واتساب','استخدم wa.me مع encodeURIComponent.','https://wa.me/962786645862?text=...')">2. ربط واتساب</button>
-          </div>
-        </div>
-        <div style="background:#0f172a;color:#e2e8f0;border-radius:16px;padding:20px;">
-          <h3 id="doc-t" style="color:#34d399;margin-top:0;">البدء السريع</h3>
-          <p id="doc-d" style="font-size:14px;">ارفع index.html إلى  وفعّل Pages.</p>
-          <pre id="doc-c" dir="ltr" style="background:#020617;color:#93c5fd;padding:12px;border-radius:10px;overflow:auto;">git add index.html && git commit -m init</pre>
-        </div>
-      </div>
-    </section>
-
-    <!-- 4. واجهة ثابتة -->
-    <section id="page-frontend" class="page-view hidden">
-      <div class="card">
-        <span style="font-size:12px;font-weight:700;color:#b45309;">Static UI</span>
-        <h1 style="font-size:30px;margin:8px 0;">واجهة أمامية ثابتة (لوحة متابعة)</h1>
-        <div class="grid-3" style="margin-top:16px;">
-          <div class="card"><div>الزيارات</div><div style="font-size:28px;font-weight:800;">12,450</div></div>
-          <div class="card"><div>الطلبات</div><div style="font-size:28px;font-weight:800;color:#1d4ed8;">84</div></div>
-          <div class="card"><div>التحويل</div><div style="font-size:28px;font-weight:800;color:#059669;">4.2%</div></div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 5. موقع إلكتروني -->
-    <section id="page-website" class="page-view hidden">
-      <div class="card grid-2">
-        <div>
-          <span style="font-size:12px;font-weight:700;color:#6d28d9;">Website</span>
-          <h1 style="font-size:30px;margin:8px 0;">موقع إلكتروني تعريفي</h1>
-          <p style="color:#475569;">أقسام متعددة + نموذج طلب عرض سعر يرسل  إلى واتساب.</p>
-        </div>
-        <form onsubmit="sendSiteForm(event)" style="display:flex;flex-direction:column;gap:10px;">
-          <input id="site-name" required placeholder="اسم الشركة أو المشروع" style="padding:12px;border:1px solid #cbd5e1;border-radius:10px;" />
-          <input id="site-pages" required placeholder="عدد الصفحات المطلوبة" style="padding:12px;border:1px solid #cbd5e1;border-radius:10px;" />
-          <button type="submit" class="wa-btn">إرسال الطلب لواتساب</button>
-        </form>
-      </div>
-    </section>
-
-    <!-- 6. متجر إلكتروني -->
-    <section id="page-store" class="page-view hidden">
-      <div class="card" style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;margin-bottom:20px;">
-        <div>
-          <span style="font-size:12px;font-weight:700;color:#4338ca;">Storefront UI</span>
-          <h1 style="font-size:28px;margin:6px 0;color:#4338ca;">متجرنا — واجهة متجر إلكتروني تفاعلية</h1>
-        </div>
-        <button type="button" class="btn-primary" style="width:auto;padding:12px 20px;" onclick="toggleStoreCart()">
-          السلة (<span id="store-cart-count">0</span>)
-        </button>
-      </div>
-
-      <div class="grid-3">
-        <div class="card">
-          <div style="height:120px;background:#e2e8f0;border-radius:12px;display:flex;align-items:center;justify-content:center;margin-bottom:12px;">صورة المنتج 1</div>
-          <h3>منتج مميز الأول</h3>
-          <p style="font-weight:800;color:#4338ca;">25 د.أ</p>
-          <button type="button" class="btn-dark" onclick="addToStoreCart('منتج مميز الأول', 25)">إضافة للسلة</button>
-        </div>
-        <div class="card">
-          <div style="height:120px;background:#e2e8f0;border-radius:12px;display:flex;align-items:center;justify-content:center;margin-bottom:12px;">صورة المنتج 2</div>
-          <h3>منتج مميز الثاني</h3>
-          <p style="font-weight:800;color:#4338ca;">40 د.أ</p>
-          <button type="button" class="btn-dark" onclick="addToStoreCart('منتج مميز الثاني', 40)">إضافة للسلة</button>
-        </div>
-        <div class="card">
-          <div style="height:120px;background:#e2e8f0;border-radius:12px;display:flex;align-items:center;justify-content:center;margin-bottom:12px;">صورة المنتج 3</div>
-          <h3>منتج مميز الثالث</h3>
-          <p style="font-weight:800;color:#4338ca;">60 د.أ</p>
-          <button type="button" class="btn-dark" onclick="addToStoreCart('منتج مميز الثالث', 60)">إضافة للسلة</button>
-        </div>
-      </div>
-
-      <div id="store-cart-modal" class="modal-backdrop hidden">
-        <div class="modal-panel">
-          <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #e2e8f0;padding-bottom:12px;">
-            <h3 style="margin:0;">سلة المشتريات</h3>
-            <button type="button" onclick="toggleStoreCart()" style="border:0;background:none;font-size:24px;cursor:pointer;">×</button>
-          </div>
-          <div id="store-cart-items" class="modal-items"><div style="color:#94a3b8;">السلة فارغة حالياً.</div></div>
-          <div style="border-top:1px solid #e2e8f0;padding-top:14px;">
-            <div style="display:flex;justify-content:space-between;font-weight:800;font-size:18px;margin-bottom:12px;">
-              <span>الإجمالي:</span>
-              <span id="store-cart-total">0 د.أ</span>
+  <!-- Main Interactive Views -->
+  <main id="app" class="min-h-[75vh]">
+    <!-- HOME VIEW -->
+    <section id="view-home" class="page-view">
+      <!-- Hero -->
+      <div class="relative overflow-hidden border-b border-slate-800/80">
+        <div class="absolute inset-0 bg-gradient-to-b from-blue-600/15 via-slate-950/60 to-slate-950 pointer-events-none"></div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 lg:py-28 grid lg:grid-cols-2 gap-12 items-center relative">
+          <div class="space-y-6">
+            <span class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-blue-500/10 border border-blue-500/30 text-blue-300 text-xs font-bold" data-i18n="hero_badge">
+              حلول رقمية متكاملة وعالية الأداء
+            </span>
+            <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold leading-tight" data-i18n="hero_title">
+              نبني منصات وتجارب تقنية تنمو مع أعمالك
+            </h1>
+            <p class="text-slate-300 text-base sm:text-lg leading-relaxed max-w-xl" data-i18n="hero_desc">
+              نطوّر مواقع التجارة الإلكترونية، التطبيقات التفاعلية، والأنظمة السحابية بسرعة وموثوقية عالية مع دعم ثنائي اللغة.
+            </p>
+            <div class="flex flex-wrap gap-3 pt-2">
+              <button data-route="contact" class="px-6 py-3 rounded-xl bg-blue-600 hover:bg-blue-500 font-bold text-sm transition" data-i18n="hero_btn_primary">
+                احجز استشارة مجانية
+              </button>
+              <button data-route="projects" class="px-6 py-3 rounded-xl border border-slate-700 hover:border-slate-500 font-bold text-sm transition" data-i18n="hero_btn_secondary">
+                استعرض الأعمال
+              </button>
             </div>
-            <button type="button" class="wa-btn" style="width:100%;" onclick="checkoutStoreCart()">إتمام الطلب عبر واتساب</button>
+            <div class="grid grid-cols-3 gap-4 pt-6 border-t border-slate-800/80 text-center sm:text-start">
+              <div>
+                <div class="text-2xl sm:text-3xl font-extrabold text-white">+120</div>
+                <div class="text-xs text-slate-400" data-i18n="stat_projects">مشروع منفذ</div>
+              </div>
+              <div>
+                <div class="text-2xl sm:text-3xl font-extrabold text-white">99.9%</div>
+                <div class="text-xs text-slate-400" data-i18n="stat_uptime">جاهزية الأنظمة</div>
+              </div>
+              <div>
+                <div class="text-2xl sm:text-3xl font-extrabold text-white">24/7</div>
+                <div class="text-xs text-slate-400" data-i18n="stat_support">دعم فني</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="relative">
+            <img
+              src="https://images.unsplash.com/photo-1551434678-e076c223a692?auto=format&fit=crop&w=1400&q=85"
+              alt="Tech Team"
+              class="rounded-3xl border border-slate-800 shadow-2xl shadow-blue-950/40 w-full h-[360px] sm:h-[440px] object-cover"
+            />
+            <div class="absolute -bottom-5 start-5 end-5 sm:end-auto sm:w-80 glass border border-slate-700/80 rounded-2xl p-4 shadow-xl">
+              <div class="text-xs text-blue-400 font-bold" data-i18n="card_live_label">مؤشر الأداء المباشر</div>
+              <div class="mt-1 flex items-center justify-between">
+                <span class="text-sm font-semibold" data-i18n="card_live_title">سرعة التحميل (Lighthouse)</span>
+                <span class="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 text-xs font-extrabold">98 / 100</span>
+              </div>
+            </div>
           </div>
         </div>
       </div>
+
+      <!-- Interactive Services Preview -->
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
+          <div>
+            <h2 class="text-3xl font-extrabold" data-i18n="sec_services_title">خدماتنا الأساسية</h2>
+            <p class="text-slate-400 mt-2" data-i18n="sec_services_sub">اختر مساراً لمعرفة التفاصيل التفاعلية والمدة التقديرية.</p>
+          </div>
+          <div class="flex flex-wrap gap-2" id="service-tabs">
+            <button data-tab="web" class="tab-btn active px-4 py-2 rounded-xl border border-slate-700 text-xs sm:text-sm font-bold transition" data-i18n="tab_web">تطوير الويب</button>
+            <button data-tab="ecom" class="tab-btn px-4 py-2 rounded-xl border border-slate-700 text-xs sm:text-sm font-bold transition" data-i18n="tab_ecom">التجارة الإلكترونية</button>
+            <button data-tab="cloud" class="tab-btn px-4 py-2 rounded-xl border border-slate-700 text-xs sm:text-sm font-bold transition" data-i18n="tab_cloud">البنية والأتمتة</button>
+          </div>
+        </div>
+
+        <div id="service-detail-box" class="grid lg:grid-cols-12 gap-8 items-center bg-slate-900/70 border border-slate-800 rounded-3xl p-6 sm:p-8">
+          <div class="lg:col-span-6 space-y-4">
+            <h3 id="srv-title" class="text-2xl font-extrabold text-white"></h3>
+            <p id="srv-desc" class="text-slate-300 leading-relaxed"></p>
+            <ul id="srv-points" class="space-y-2 text-sm text-slate-300"></ul>
+            <div class="pt-2 flex items-center gap-4">
+              <button data-route="contact" class="px-5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-sm font-bold transition" data-i18n="srv_cta">اطلب هذه الخدمة</button>
+              <span id="srv-meta" class="text-xs text-slate-400"></span>
+            </div>
+          </div>
+          <div class="lg:col-span-6">
+            <img id="srv-img" src="" alt="Service" class="w-full h-72 object-cover rounded-2xl border border-slate-800" />
+          </div>
+        </div>
+      </div>
+
+      <!-- Interactive FAQ Accordion -->
+      <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pb-20">
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-center mb-8" data-i18n="faq_title">الأسئلة الشائعة</h2>
+        <div id="faq-list" class="space-y-3"></div>
+      </div>
+    </section>
+
+    <!-- SERVICES VIEW -->
+    <section id="view-services" class="page-view hidden max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 space-y-10">
+      <div class="max-w-2xl">
+        <h1 class="text-4xl font-extrabold" data-i18n="services_page_title">الخدمات والباقات</h1>
+        <p class="text-slate-400 mt-3" data-i18n="services_page_sub">حلول قابلة للتخصيص للشركات الناشئة والمؤسسات.</p>
+      </div>
+      <div class="grid md:grid-cols-3 gap-6">
+        <div class="bg-slate-900/70 border border-slate-800 rounded-2xl p-6 flex flex-col justify-between space-y-6">
+          <div class="space-y-3">
+            <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1000&q=85" class="w-full h-44 object-cover rounded-xl" alt="Web" />
+            <h3 class="text-xl font-bold" data-i18n="pkg1_title">مواقع مؤسسية وتفاعلية</h3>
+            <p class="text-sm text-slate-400" data-i18n="pkg1_desc">تصميم متجاوب، سرعة عالية، تحسين محركات البحث، ودعم عربي/إنجليزي.</p>
+          </div>
+          <button data-route="contact" class="w-full py-2.5 rounded-xl bg-slate-800 hover:bg-blue-600 font-bold text-sm transition" data-i18n="pkg_btn">طلب عرض سعر</button>
+        </div>
+
+        <div class="bg-slate-900/70 border-2 border-blue-600 rounded-2xl p-6 flex flex-col justify-between space-y-6">
+          <div class="space-y-3">
+            <img src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=1000&q=85" class="w-full h-44 object-cover rounded-xl" alt="Ecommerce" />
+            <h3 class="text-xl font-bold" data-i18n="pkg2_title">متاجر إلكترونية متكاملة</h3>
+            <p class="text-sm text-slate-400" data-i18n="pkg2_desc">إدارة المخزون، بوابات الدفع، تتبع الطلبات، ولوحات تحكم تحليلية.</p>
+          </div>
+          <button data-route="contact" class="w-full py-2.5 rounded-xl bg-blue-600 hover:bg-blue-500 font-bold text-sm transition" data-i18n="pkg_btn">طلب عرض سعر</button>
+        </div>
+
+        <div class="bg-slate-900/70 border border-slate-800 rounded-2xl p-6 flex flex-col justify-between space-y-6">
+          <div class="space-y-3">
+            <img src="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1000&q=85" class="w-full h-44 object-cover rounded-xl" alt="Systems" />
+            <h3 class="text-xl font-bold" data-i18n="pkg3_title">أنظمة مخصصة وأتمتة</h3>
+            <p class="text-sm text-slate-400" data-i18n="pkg3_desc">ربط واجهات البرمجة API، أتمتة العمليات، وتقارير فورية للقرار.</p>
+          </div>
+          <button data-route="contact" class="w-full py-2.5 rounded-xl bg-slate-800 hover:bg-blue-600 font-bold text-sm transition" data-i18n="pkg_btn">طلب عرض سعر</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROJECTS VIEW -->
+    <section id="view-projects" class="page-view hidden max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 space-y-8">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+        <div>
+          <h1 class="text-4xl font-extrabold" data-i18n="projects_title">معرض الأعمال</h1>
+          <p class="text-slate-400 mt-2" data-i18n="projects_sub">فلترة المشاريع حسب التصنيف ومعاينة التفاصيل.</p>
+        </div>
+        <div class="flex gap-2" id="project-filters">
+          <button data-filter="all" class="px-3.5 py-1.5 rounded-lg bg-blue-600 text-xs font-bold" data-i18n="filter_all">الكل</button>
+          <button data-filter="web" class="px-3.5 py-1.5 rounded-lg bg-slate-800 text-xs font-bold" data-i18n="filter_web">ويب</button>
+          <button data-filter="ecom" class="px-3.5 py-1.5 rounded-lg bg-slate-800 text-xs font-bold" data-i18n="filter_ecom">متاجر</button>
+        </div>
+      </div>
+      <div id="projects-grid" class="grid md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+    </section>
+
+    <!-- ABOUT VIEW -->
+    <section id="view-about" class="page-view hidden max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-16 space-y-8">
+      <h1 class="text-4xl font-extrabold" data-i18n="about_title">من نحن</h1>
+      <p class="text-slate-300 text-lg leading-relaxed" data-i18n="about_desc">
+        نحن فريق هندسي يركّز على بناء منتجات رقمية عملية، قابلة للتوسع، ومصممة لتقديم تجربة مستخدم سلسة باللغتين العربية والإنجليزية.
+      </p>
+      <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=1400&q=85" class="w-full h-80 object-cover rounded-3xl border border-slate-800" alt="Team" />
+    </section>
+
+    <!-- CONTACT VIEW -->
+    <section id="view-contact" class="page-view hidden max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-16 grid lg:grid-cols-12 gap-10">
+      <div class="lg:col-span-5 space-y-5">
+        <h1 class="text-4xl font-extrabold" data-i18n="contact_title">تواصل معنا</h1>
+        <p class="text-slate-400" data-i18n="contact_sub">أرسل تفاصيل مشروعك وسيتواصل معك فريقنا خلال 24 ساعة.</p>
+        <div class="space-y-3 text-sm bg-slate-900/70 border border-slate-800 rounded-2xl p-5">
+          <div><span class="text-slate-400" data-i18n="lbl_phone">الهاتف:</span> <strong id="info-phone" dir="ltr"></strong></div>
+          <div><span class="text-slate-400" data-i18n="lbl_email">البريد:</span> <strong id="info-email"></strong></div>
+          <div><span class="text-slate-400" data-i18n="lbl_address">العنوان:</span> <strong id="info-address"></strong></div>
+        </div>
+      </div>
+
+      <form id="contact-form" class="lg:col-span-7 bg-slate-900/70 border border-slate-800 rounded-3xl p-6 sm:p-8 space-y-4">
+        <div class="grid sm:grid-cols-2 gap-4">
+          <input type="text" required class="w-full px-4 py-3 rounded-xl bg-slate-950 border border-slate-800 focus:border-blue-500 outline-none text-sm" data-i18n-ph="ph_name" placeholder="الاسم الكامل" />
+          <input type="email" required class="w-full px-4 py-3 rounded-xl bg-slate-950 border border-slate-800 focus:border-blue-500 outline-none text-sm" data-i18n-ph="ph_email" placeholder="البريد الإلكتروني" />
+        </div>
+        <input type="text" class="w-full px-4 py-3 rounded-xl bg-slate-950 border border-slate-800 focus:border-blue-500 outline-none text-sm" data-i18n-ph="ph_subject" placeholder="نوع المشروع" />
+        <textarea rows="4" required class="w-full px-4 py-3 rounded-xl bg-slate-950 border border-slate-800 focus:border-blue-500 outline-none text-sm" data-i18n-ph="ph_msg" placeholder="اشرح متطلباتك..."></textarea>
+        <button type="submit" class="w-full py-3 rounded-xl bg-blue-600 hover:bg-blue-500 font-bold text-sm transition" data-i18n="btn_send">إرسال الطلب</button>
+        <p id="form-status" class="text-sm text-emerald-400 hidden"></p>
+      </form>
     </section>
   </main>
 
-  <footer style="background:#020617;color:#94a3b8;text-align:center;padding:18px;font-size:14px;">
-    © 2026 استوديو الويب • واتساب: 00962786645862
+  <!-- Project Modal -->
+  <div id="project-modal" class="fixed inset-0 z-50 hidden bg-black/75 backdrop-blur-sm items-center justify-center p-4">
+    <div class="bg-slate-900 border border-slate-700 rounded-3xl max-w-lg w-full overflow-hidden">
+      <img id="modal-img" src="" alt="" class="w-full h-56 object-cover" />
+      <div class="p-6 space-y-3">
+        <h3 id="modal-title" class="text-2xl font-extrabold"></h3>
+        <p id="modal-desc" class="text-slate-300 text-sm leading-relaxed"></p>
+        <div class="pt-3 flex justify-end">
+          <button id="close-modal" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-sm font-bold" data-i18n="btn_close">إغلاق</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="border-t border-slate-800/80 bg-slate-950 py-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400">
+      <div id="footer-copy"></div>
+      <div class="flex items-center gap-4">
+        <span id="footer-phone" dir="ltr"></span>
+        <span>•</span>
+        <span id="footer-email"></span>
+      </div>
+    </div>
   </footer>
 
   <script>
-    const WA_PHONE = '962786645862';
+    // 1) غيّر بياناتك هنا فقط
+    const CONFIG = {
+      name: { ar: 'سولت تك', en: 'SaltTech Solutions' },
+      phone: '+962 79 000 0000',
+      email: 'hello@salttech-example.com',
+      address: { ar: 'السلط، الأردن — وسط المدينة', en: 'As-Salt, Jordan — Downtown' }
+    };
 
-    window.addEventListener('error', function (e) {
-      const box = document.getElementById('js-status');
-      box.classList.remove('hidden');
-      box.textContent = 'تنبيه برمجي: ' + (e.message || 'حدث خطأ في السكربت');
-    });
+    const I18N = {
+      ar: {
+        nav_home: 'الرئيسية', nav_services: 'الخدمات', nav_projects: 'الأعمال', nav_about: 'من نحن', nav_contact: 'تواصل معنا',
+        cta_start: 'ابدأ مشروعك',
+        hero_badge: 'حلول رقمية متكاملة وعالية الأداء',
+        hero_title: 'نبني منصات وتجارب تقنية تنمو مع أعمالك',
+        hero_desc: 'نطوّر مواقع التجارة الإلكترونية، التطبيقات التفاعلية، والأنظمة السحابية بسرعة وموثوقية عالية مع دعم ثنائي اللغة.',
+        hero_btn_primary: 'احجز استشارة مجانية', hero_btn_secondary: 'استعرض الأعمال',
+        stat_projects: 'مشروع منفذ', stat_uptime: 'جاهزية الأنظمة', stat_support: 'دعم فني',
+        card_live_label: 'مؤشر الأداء المباشر', card_live_title: 'سرعة التحميل (Lighthouse)',
+        sec_services_title: 'خدماتنا الأساسية', sec_services_sub: 'اختر مساراً لمعرفة التفاصيل التفاعلية والمدة التقديرية.',
+        tab_web: 'تطوير الويب', tab_ecom: 'التجارة الإلكترونية', tab_cloud: 'البنية والأتمتة',
+        srv_cta: 'اطلب هذه الخدمة',
+        faq_title: 'الأسئلة الشائعة',
+        services_page_title: 'الخدمات والباقات', services_page_sub: 'حلول قابلة للتخصيص للشركات الناشئة والمؤسسات.',
+        pkg1_title: 'مواقع مؤسسية وتفاعلية', pkg1_desc: 'تصميم متجاوب، سرعة عالية، تحسين محركات البحث، ودعم عربي/إنجليزي.',
+        pkg2_title: 'متاجر إلكترونية متكاملة', pkg2_desc: 'إدارة المخزون، بوابات الدفع، تتبع الطلبات، ولوحات تحكم تحليلية.',
+        pkg3_title: 'أنظمة مخصصة وأتمتة', pkg3_desc: 'ربط واجهات البرمجة API، أتمتة العمليات، وتقارير فورية للقرار.',
+        pkg_btn: 'طلب عرض سعر',
+        projects_title: 'معرض الأعمال', projects_sub: 'فلترة المشاريع حسب التصنيف ومعاينة التفاصيل.',
+        filter_all: 'الكل', filter_web: 'ويب', filter_ecom: 'متاجر',
+        about_title: 'من نحن', about_desc: 'نحن فريق هندسي يركّز على بناء منتجات رقمية عملية، قابلة للتوسع، ومصممة لتقديم تجربة مستخدم سلسة باللغتين العربية والإنجليزية.',
+        contact_title: 'تواصل معنا', contact_sub: 'أرسل تفاصيل مشروعك وسيتواصل معك فريقنا خلال 24 ساعة.',
+        lbl_phone: 'الهاتف:', lbl_email: 'البريد:', lbl_address: 'العنوان:',
+        ph_name: 'الاسم الكامل', ph_email: 'البريد الإلكتروني', ph_subject: 'نوع المشروع', ph_msg: 'اشرح متطلباتك...',
+        btn_send: 'إرسال الطلب', btn_close: 'إغلاق',
+        form_ok: 'تم استلام طلبك بنجاح! سنتواصل معك قريباً.',
+        copyright: '© 2026 جميع الحقوق محفوظة — سولت تك'
+      },
+      en: {
+        nav_home: 'Home', nav_services: 'Services', nav_projects: 'Work', nav_about: 'About', nav_contact: 'Contact',
+        cta_start: 'Start a Project',
+        hero_badge: 'High-Performance Digital Solutions',
+        hero_title: 'We build platforms & tech experiences that scale',
+        hero_desc: 'We craft e-commerce storefronts, interactive web apps, and cloud workflows with bilingual support.',
+        hero_btn_primary: 'Book Free Consultation', hero_btn_secondary: 'Explore Work',
+        stat_projects: 'Delivered Projects', stat_uptime: 'System Uptime', stat_support: 'Support',
+        card_live_label: 'Live Performance', card_live_title: 'Load Score (Lighthouse)',
+        sec_services_title: 'Core Capabilities', sec_services_sub: 'Switch tabs to inspect deliverables and timelines.',
+        tab_web: 'Web Engineering', tab_ecom: 'E-Commerce', tab_cloud: 'Cloud & Automation',
+        srv_cta: 'Request Service',
+        faq_title: 'Frequently Asked Questions',
+        services_page_title: 'Services & Packages', services_page_sub: 'Tailored engineering packages for startups and enterprises.',
+        pkg1_title: 'Corporate & Interactive Sites', pkg1_desc: 'Responsive UI, fast core vitals, technical SEO, and AR/EN support.',
+        pkg2_title: 'Full-Stack E-Commerce', pkg2_desc: 'Inventory sync, payment gateways, order tracking, and analytics.',
+        pkg3_title: 'Custom Systems & Automation', pkg3_desc: 'API integrations, workflow automation, and real-time reporting.',
+        pkg_btn: 'Get a Quote',
+        projects_title: 'Selected Work', projects_sub: 'Filter projects by category and open previews.',
+        filter_all: 'All', filter_web: 'Web', filter_ecom: 'Commerce',
+        about_title: 'About Us', about_desc: 'An engineering team focused on practical, scalable digital products with seamless Arabic and English experiences.',
+        contact_title: 'Contact Us', contact_sub: 'Share your project scope and our team will reply within 24 hours.',
+        lbl_phone: 'Phone:', lbl_email: 'Email:', lbl_address: 'Address:',
+        ph_name: 'Full Name', ph_email: 'Email Address', ph_subject: 'Project Type', ph_msg: 'Tell us about your goals...',
+        btn_send: 'Send Request', btn_close: 'Close',
+        form_ok: 'Request received! We will get back to you shortly.',
+        copyright: '© 2026 All rights reserved — SaltTech Solutions'
+      }
+    };
 
-    function openWaMsg(text) {
-      window.open('https://wa.me/' + WA_PHONE + '?text=' + encodeURIComponent(text), '_blank', 'noopener,noreferrer');
-    }
+    const SERVICES = {
+      web: {
+        title: { ar: 'تطوير مواقع ومنصات ويب سريعة', en: 'Fast Web Platforms & Portals' },
+        desc: { ar: 'معمارية حديثة، تجربة تفاعلية، وتحسين كامل للسرعة والأمان.', en: 'Modern architecture, interactive UX, and end-to-end speed & security.' },
+        points: {
+          ar: ['• دعم RTL/LTR وتبديل فوري للغة', '• تحسين SEO والبيانات المهيكلة', '• تكامل مع أنظمة التحليل CRM'],
+          en: ['• Instant RTL/LTR bilingual switching', '• Technical SEO & structured markup', '• CRM & analytics integrations']
+        },
+        meta: { ar: 'المدة: 2–4 أسابيع', en: 'Timeline: 2–4 weeks' },
+        img: 'https://images.unsplash.com/photo-1547658719-da2b51169166?auto=format&fit=crop&w=1200&q=85'
+      },
+      ecom: {
+        title: { ar: 'متاجر إلكترونية تركز على التحويل', en: 'Conversion-Focused Commerce' },
+        desc: { ar: 'تدفق شراء سلس، إدارة منتجات مرنة، وتقارير مبيعات واضحة.', en: 'Frictionless checkout, flexible catalog management, and clear sales metrics.' },
+        points: {
+          ar: ['• سلة ذكية ودفع متعدد القنوات', '• إدارة المخزون والخصومات', '• تحسين تجربة الجوال'],
+          en: ['• Smart cart & multi-channel checkout', '• Inventory & promotion controls', '• Mobile-first conversion flow']
+        },
+        meta: { ar: 'المدة: 3–6 أسابيع', en: 'Timeline: 3–6 weeks' },
+        img: 'https://images.unsplash.com/photo-1556740758-90de374c12ad?auto=format&fit=crop&w=1200&q=85'
+      },
+      cloud: {
+        title: { ar: 'أتمتة العمليات وواجهات الربط', en: 'Workflow Automation & APIs' },
+        desc: { ar: 'تقليل العمل اليدوي وربط الأدوات الداخلية في لوحة موحدة.', en: 'Cut manual overhead by connecting internal tools into one pipeline.' },
+        points: {
+          ar: ['• ربط API وإشعارات فورية', '• نسخ احتياطي ومراقبة مستمرة', '• لوحات متابعة قابلة للتصدير'],
+          en: ['• API pipelines & real-time webhooks', '• Automated backups & monitoring', '• Exportable operational dashboards']
+        },
+        meta: { ar: 'المدة: حسب النطاق', en: 'Timeline: Scope-based' },
+        img: 'https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=1200&q=85'
+      }
+    };
 
-    function switchPage(pageKey) {
-      document.querySelectorAll('.tab-btn[data-page]').forEach(function (btn) {
-        btn.classList.toggle('active', btn.dataset.page === pageKey);
-      });
-      document.querySelectorAll('.page-view').forEach(function (sec) {
-        sec.classList.toggle('hidden', sec.id !== 'page-' + pageKey);
-      });
+    const PROJECTS = [
+      { cat: 'ecom', title: { ar: 'منصة تسوق إلكترونية متعددة الفئات', en: 'Multi-Category Storefront' }, desc: { ar: 'واجهة سريعة مع فلترة فورية وتجربة شراء مبسطة.', en: 'Fast catalog UI with instant filtering and streamlined checkout.' }, img: 'https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=1000&q=85' },
+      { cat: 'web', title: { ar: 'بوابة خدمات ومواعيد للشركات', en: 'Enterprise Service Portal' }, desc: { ar: 'نظام حجز تفاعلي ولوحة متابعة للعملاء.', en: 'Interactive booking flow with client status tracking.' }, img: 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1000&q=85' },
+      { cat: 'web', title: { ar: 'لوحة تحليلات وتشغيل لحظية', en: 'Operations Telemetry Dashboard' }, desc: { ar: 'عرض مؤشرات الأداء والتنبيهات بشكل لحظي.', en: 'Real-time KPI visualization and alert workflows.' }, img: 'https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1000&q=85' }
+    ];
+
+    const FAQS = [
+      { q: { ar: 'هل يمكن تعديل المحتوى واللغة لاحقاً؟', en: 'Can content and languages be updated later?' }, a: { ar: 'نعم، البنية تدعم العربية والإنجليزية ويمكن ربطها بأي لوحة إدارة أو CMS.', en: 'Yes, both RTL/LTR layouts are built in and can connect to any CMS.' } },
+      { q: { ar: 'هل الموقع متوافق مع الهواتف والسرعة؟', en: 'Is it mobile-first and performance tuned?' }, a: { ar: 'نعم، تم تصميمه ليعمل بسلاسة على الهواتف والشاشات الكبيرة مع صور محسّنة.', en: 'Yes, responsive across viewports with optimized high-res imagery.' } }
+    ];
+
+    let lang = 'ar';
+    let currentTab = 'web';
+    let currentFilter = 'all';
+
+    function setRoute(route) {
+      document.querySelectorAll('.page-view').forEach(el => el.classList.add('hidden'));
+      const target = document.getElementById(`view-${route}`) || document.getElementById('view-home');
+      target.classList.remove('hidden');
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
-    function setDoc(t, d, c) {
-      document.getElementById('doc-t').textContent = t;
-      document.getElementById('doc-d').textContent = d;
-      document.getElementById('doc-c').textContent = c;
+    function renderServiceDetail() {
+      const s = SERVICES[currentTab];
+      document.getElementById('srv-title').textContent = s.title[lang];
+      document.getElementById('srv-desc').textContent = s.desc[lang];
+      document.getElementById('srv-points').innerHTML = s.points[lang].map(p => `<li>${p}</li>`).join('');
+      document.getElementById('srv-meta').textContent = s.meta[lang];
+      document.getElementById('srv-img').src = s.img;
     }
 
-    function sendSiteForm(e) {
+    function renderProjects() {
+      const list = PROJECTS.filter(p => currentFilter === 'all' || p.cat === currentFilter);
+      const grid = document.getElementById('projects-grid');
+      grid.innerHTML = list.map((p, idx) => `
+        <article class="bg-slate-900/70 border border-slate-800 rounded-2xl overflow-hidden flex flex-col">
+          <img src="${p.img}" alt="${p.title[lang]}" class="w-full h-48 object-cover" />
+          <div class="p-5 flex-1 flex flex-col justify-between space-y-4">
+            <div>
+              <h3 class="font-bold text-lg">${p.title[lang]}</h3>
+              <p class="text-sm text-slate-400 mt-1">${p.desc[lang]}</p>
+            </div>
+            <button data-modal="${idx}" class="open-modal self-start text-xs font-bold text-blue-400 hover:text-blue-300">
+              ${lang === 'ar' ? 'معاينة التفاصيل ←' : 'Preview details →'}
+            </button>
+          </div>
+        </article>
+      `).join('');
+
+      grid.querySelectorAll('.open-modal').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const item = list[Number(btn.dataset.modal)];
+          document.getElementById('modal-img').src = item.img;
+          document.getElementById('modal-title').textContent = item.title[lang];
+          document.getElementById('modal-desc').textContent = item.desc[lang];
+          const modal = document.getElementById('project-modal');
+          modal.classList.remove('hidden');
+          modal.classList.add('flex');
+        });
+      });
+    }
+
+    function renderFaq() {
+      const box = document.getElementById('faq-list');
+      box.innerHTML = FAQS.map(item => `
+        <details class="bg-slate-900/70 border border-slate-800 rounded-2xl p-5 group">
+          <summary class="cursor-pointer font-bold list-none flex items-center justify-between">
+            <span>${item.q[lang]}</span>
+            <span class="text-blue-400 group-open:rotate-45 transition">+</span>
+          </summary>
+          <p class="text-sm text-slate-300 mt-3 leading-relaxed">${item.a[lang]}</p>
+        </details>
+      `).join('');
+    }
+
+    function applyLang() {
+      document.documentElement.lang = lang;
+      document.body.dir = lang === 'ar' ? 'rtl' : 'ltr';
+      document.getElementById('lang-toggle').textContent = lang === 'ar' ? 'EN' : 'AR';
+      document.getElementById('brand-name').textContent = CONFIG.name[lang];
+      document.title = `${CONFIG.name[lang]} | ${lang === 'ar' ? 'حلول رقمية' : 'Digital Solutions'}`;
+
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.dataset.i18n;
+        if (I18N[lang][key]) el.textContent = I18N[lang][key];
+      });
+      document.querySelectorAll('[data-i18n-ph]').forEach(el => {
+        const key = el.dataset.i18nPh;
+        if (I18N[lang][key]) el.placeholder = I18N[lang][key];
+      });
+
+      document.getElementById('info-phone').textContent = CONFIG.phone;
+      document.getElementById('info-email').textContent = CONFIG.email;
+      document.getElementById('info-address').textContent = CONFIG.address[lang];
+      document.getElementById('footer-phone').textContent = CONFIG.phone;
+      document.getElementById('footer-email').textContent = CONFIG.email;
+      document.getElementById('footer-copy').textContent = I18N[lang].copyright;
+
+      renderServiceDetail();
+      renderProjects();
+      renderFaq();
+    }
+
+    document.querySelectorAll('[data-route]').forEach(el => {
+      el.addEventListener('click', () => setRoute(el.dataset.route));
+    });
+
+    document.getElementById('lang-toggle').addEventListener('click', () => {
+      lang = lang === 'ar' ? 'en' : 'ar';
+      applyLang();
+    });
+
+    document.querySelectorAll('#service-tabs .tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#service-tabs .tab-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        currentTab = btn.dataset.tab;
+        renderServiceDetail();
+      });
+    });
+
+    document.querySelectorAll('#project-filters button').forEach(btn => {
+      btn.addEventListener('click', () => {
+        currentFilter = btn.dataset.filter;
+        renderProjects();
+      });
+    });
+
+    document.getElementById('close-modal').addEventListener('click', () => {
+      const modal = document.getElementById('project-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    });
+
+    document.getElementById('contact-form').addEventListener('submit', (e) => {
       e.preventDefault();
-      const name = document.getElementById('site-name').value.trim();
-      const pages = document.getElementById('site-pages').value.trim();
-      openWaMsg('طلب موقع إلكتروني:\nالجهة: ' + name + '\nالصفحات: ' + pages);
-    }
+      const status = document.getElementById('form-status');
+      status.textContent = I18N[lang].form_ok;
+      status.classList.remove('hidden');
+      e.target.reset();
+    });
 
-    let storeCart = [];
-    function toggleStoreCart() {
-      document.getElementById('store-cart-modal').classList.toggle('hidden');
-    }
-    function addToStoreCart(name, price) {
-      storeCart.push({ name: name, price: price });
-      renderStoreCart();
-    }
-    function removeFromStoreCart(i) {
-      storeCart.splice(i, 1);
-      renderStoreCart();
-    }
-    function renderStoreCart() {
-      document.getElementById('store-cart-count').textContent = storeCart.length;
-      const items = document.getElementById('store-cart-items');
-      if (!storeCart.length) {
-        items.innerHTML = '<div style="color:#94a3b8;">السلة فارغة حالياً.</div>';
-        document.getElementById('store-cart-total').textContent = '0 د.أ';
-        return;
-      }
-      let total = 0;
-      items.innerHTML = storeCart.map(function (it, idx) {
-        total += it.price;
-        return '<div style="display:flex;justify-content:space-between;align-items:center;background:#f8fafc;padding:10px;border-radius:10px;border:1px solid #e2e8f0;">' +
-          '<div><div style="font-weight:700;">' + it.name + '</div><div style="font-size:12px;color:#4338ca;">' + it.price + ' د.أ</div></div>' +
-          '<button type="button" onclick="removeFromStoreCart(' + idx + ')" style="border:0;background:none;color:#dc2626;font-weight:700;cursor:pointer;">حذف</button>' +
-          '</div>';
-      }).join('');
-      document.getElementById('store-cart-total').textContent = total + ' د.أ';
-    }
-    function checkoutStoreCart() {
-      if (!storeCart.length) {
-        alert('أضف منتجاً واحداً على الأقل قبل إتمام الطلب.');
-        return;
-      }
-      const total = storeCart.reduce(function (s, it) { return s + it.price; }, 0);
-      const lines = storeCart.map(function (it, idx) { return (idx + 1) + '. ' + it.name + ' - ' + it.price + ' د.أ'; }).join('\n');
-      openWaMsg('طلب جديد من المتجر:\n' + lines + '\nالإجمالي: ' + total + ' د.أ');
-    }
+    applyLang();
   </script>
 </body>
 </html>
