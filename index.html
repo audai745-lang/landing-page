@@ -3,280 +3,112 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>معرض نماذج الويب المتكامل | خدمات تصميم المواقع</title>
+  <title>معرض الحلول الرقمية | نماذج جاهزة للعملاء</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
   <style>
-    body { font-family: 'Cairo', sans-serif; }
-    .tab-btn.active {
-      background-color: #1d4ed8;
-      color: #ffffff;
-    }
-    .page-section {
-      display: none;
-      animation: fadeIn 0.25s ease-in-out;
-    }
-    .page-section.active {
-      display: block;
-    }
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(6px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
+    body { font-family: 'Cairo', sans-serif; scroll-behavior: smooth; }
+    .tab-btn.active { background-color: #1d4ed8; color: #ffffff; border-color: #1d4ed8; }
   </style>
 </head>
 <body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col">
 
-  <!-- شريط التنقل الرئيسي الموحّد -->
-  <header class="bg-white border-b border-slate-200 sticky top-0 z-50 shadow-sm">
-    <div class="max-w-7xl mx-auto px-4 py-3 flex flex-col lg:flex-row justify-between items-center gap-3">
-      <div class="flex items-center justify-between w-full lg:w-auto">
-        <span class="text-xl font-extrabold text-blue-700">معرض نماذج الويب</span>
-        <a href="https://wa.me/962786645862" target="_blank" class="lg:hidden bg-emerald-600 text-white px-4 py-1.5 rounded-lg text-sm font-bold">
-          واتساب
+  <!-- الشريط العلوي والتنقل بين الصفحات الست -->
+  <header class="bg-slate-950 text-white sticky top-0 z-50 border-b border-slate-800">
+    <div class="max-w-7xl mx-auto px-4 py-3 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
+      <div class="flex items-center justify-between">
+        <div>
+          <span class="text-xl font-extrabold tracking-tight text-blue-400">استوديو الويب</span>
+          <p class="text-xs text-slate-400">معرض تفاعلي يضم 6 نماذج قابلة للتخصيص</p>
+        </div>
+        <a id="wa-header" href="#" target="_blank" rel="noopener noreferrer"
+           class="lg:hidden bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold px-3 py-2 rounded-lg">
+          واتساب مباشر
         </a>
       </div>
 
-      <nav class="flex flex-wrap justify-center gap-2 text-sm font-semibold">
-        <button onclick="showTab('landing', this)" class="tab-btn active px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 transition">صفحة هبوط</button>
-        <button onclick="showTab('portfolio', this)" class="tab-btn px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 transition">بورتفوليو</button>
-        <button onclick="showTab('docs', this)" class="tab-btn px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 transition">توثيق تقني</button>
-        <button onclick="showTab('dashboard', this)" class="tab-btn px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 transition">واجهة أمامية</button>
-        <button onclick="showTab('company', this)" class="tab-btn px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 transition">موقع إلكتروني</button>
-        <button onclick="showTab('store', this)" class="tab-btn px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 transition">متجر إلكتروني</button>
+      <nav class="flex items-center gap-2 overflow-x-auto pb-1 lg:pb-0 text-sm" aria-label="أقسام المعرض">
+        <button data-page="landing" class="tab-btn active shrink-0 px-3.5 py-2 rounded-xl border border-slate-700 font-semibold transition">صفحة هبوط</button>
+        <button data-page="portfolio" class="tab-btn shrink-0 px-3.5 py-2 rounded-xl border border-slate-700 font-semibold transition">بورتفوليو</button>
+        <button data-page="docs" class="tab-btn shrink-0 px-3.5 py-2 rounded-xl border border-slate-700 font-semibold transition">توثيق تقني</button>
+        <button data-page="frontend" class="tab-btn shrink-0 px-3.5 py-2 rounded-xl border border-slate-700 font-semibold transition">واجهة ثابتة</button>
+        <button data-page="website" class="tab-btn shrink-0 px-3.5 py-2 rounded-xl border border-slate-700 font-semibold transition">موقع إلكتروني</button>
+        <button data-page="store" class="tab-btn shrink-0 px-3.5 py-2 rounded-xl border border-slate-700 font-semibold transition">متجر إلكتروني</button>
       </nav>
 
-      <div class="hidden lg:flex items-center gap-2">
-        <button onclick="toggleCart()" class="bg-indigo-50 text-indigo-700 border border-indigo-200 px-3.5 py-2 rounded-xl text-sm font-bold hover:bg-indigo-100 transition">
-          السلة (<span id="header-cart-count">0</span>)
-        </button>
-        <a href="https://wa.me/962786645862" target="_blank" class="bg-emerald-600 text-white px-4 py-2 rounded-xl text-sm font-bold hover:bg-emerald-700 transition">
-          تواصل واتساب
-        </a>
-      </div>
+      <a id="wa-desktop" href="#" target="_blank" rel="noopener noreferrer"
+         class="hidden lg:inline-flex items-center gap-2 bg-emerald-600 hover:bg-emerald-500 text-white text-sm font-bold px-4 py-2 rounded-xl shrink-0 transition">
+        تواصل واتساب
+      </a>
     </div>
   </header>
 
-  <main class="flex-1">
+  <!-- المحتوى المتغير لكل صفحة -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 py-10">
+
     <!-- 1. صفحة هبوط -->
-    <section id="landing" class="page-section active">
-      <div class="py-20 bg-gradient-to-b from-blue-50 to-slate-50 text-center px-4">
-        <div class="max-w-3xl mx-auto">
-          <span class="bg-blue-100 text-blue-800 text-sm font-bold px-3.5 py-1 rounded-full">تصميم سريع • متجاوب • جاهز للإعلانات</span>
-          <h1 class="text-4xl md:text-5xl font-extrabold mt-6 leading-tight text-slate-900">حوّل زوارك إلى عملاء فعليين بصفحة هبوط احترافية</h1>
-          <p class="text-lg text-slate-600 mt-6">نصمم لك صفحات ومواقع سريعة التحميل، متوافقة مع الجوال، ومهيأة لرفع معدل التحويل وزيادة المبيعات.</p>
-          <div class="mt-8 flex flex-wrap justify-center gap-4">
-            <a href="https://wa.me/962786645862?text=مرحباً،%20أرغب%20في%20الاستفسار%20عن%20تصميم%20صفحة%20هبوط" target="_blank" class="bg-emerald-600 text-white px-8 py-3 rounded-xl font-bold hover:bg-emerald-700 transition">اطلب عبر واتساب</a>
-            <a href="#pricing-section" class="bg-white border border-slate-300 px-8 py-3 rounded-xl font-bold hover:bg-slate-100 transition">عرض الباقات</a>
-          </div>
+    <section id="page-landing" class="page-view space-y-10">
+      <div class="bg-gradient-to-l from-blue-900 via-blue-800 to-slate-900 text-white rounded-3xl p-8 md:p-14 shadow-lg">
+        <span class="inline-block bg-blue-500/20 border border-blue-400/40 text-blue-200 text-xs font-bold px-3 py-1 rounded-full">النموذج 1 من 6 • Landing Page</span>
+        <h1 class="text-3xl md:text-5xl font-extrabold mt-4 leading-tight">صفحة هبوط مصممة لتحويل الزوار إلى عملاء</h1>
+        <p class="text-slate-200 mt-4 max-w-2xl text-lg leading-relaxed">
+          تُستخدم لإطلاق منتج، الترويج لخدمة موسمية، أو استقبال حجوزات الحملات الإعلانية على ميتا وتيك توك وجوجل دون تشتيت الزائر.
+        </p>
+        <div class="mt-7 flex flex-wrap gap-3">
+          <button onclick="openWhatsApp('مرحباً، أرغب بطلب صفحة هبوط احترافية مشابهة للنموذج المعروض.')"
+                  class="bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold px-6 py-3 rounded-xl transition">
+            اطلب هذا النموذج عبر واتساب
+          </button>
+          <button onclick="switchPage('store')"
+                  class="bg-white/10 hover:bg-white/20 text-white font-bold px-6 py-3 rounded-xl transition">
+            استعرض نموذج المتجر
+          </button>
         </div>
       </div>
 
-      <div class="py-16 max-w-6xl mx-auto px-4">
-        <h2 class="text-3xl font-bold text-center mb-12">لماذا تختارنا؟</h2>
-        <div class="grid md:grid-cols-3 gap-8">
-          <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-100">
-            <h3 class="text-xl font-bold mb-2 text-blue-700">سرعة فائقة</h3>
-            <p class="text-slate-600">كود نظيف وخفيف يضمن تحميل الصفحة بسرعة عالية وتجربة مستخدم ممتازة.</p>
-          </div>
-          <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-100">
-            <h3 class="text-xl font-bold mb-2 text-blue-700">متوافق مع الجوال</h3>
-            <p class="text-slate-600">تصميم مرن يظهر بشكل احترافي على جميع الهواتف والأجهزة اللوحية.</p>
-          </div>
-          <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-100">
-            <h3 class="text-xl font-bold mb-2 text-blue-700">تحويل مباشر</h3>
-            <p class="text-slate-600">أزرار واتساب واضحة ونماذج طلب سريعة لرفع المبيعات.</p>
-          </div>
+      <div class="grid md:grid-cols-3 gap-6">
+        <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm">
+          <h2 class="text-lg font-bold text-blue-800 mb-2">ماذا يمكن عمله هنا؟</h2>
+          <ul class="text-sm text-slate-600 space-y-2 list-disc list-inside">
+            <li>عرض عرض ترويجي واحد بوضوح مع عدّاد أو زر شراء مباشر.</li>
+            <li>دمج آراء العملاء والأسئلة الشائعة لإزالة التردد.</li>
+            <li>إرسال الطلبات فوراً إلى واتساب أو جدول بيانات.</li>
+          </ul>
         </div>
-      </div>
-
-      <div id="pricing-section" class="py-16 bg-white border-t border-slate-200 px-4">
-        <div class="max-w-5xl mx-auto">
-          <h2 class="text-3xl font-bold text-center mb-12">باقات الأسعار</h2>
-          <div class="grid md:grid-cols-3 gap-8">
-            <div class="border border-slate-200 rounded-2xl p-6 text-center">
-              <h3 class="text-xl font-bold">الأساسية</h3>
-              <p class="text-3xl font-extrabold my-4 text-slate-900">50 د.أ</p>
-              <p class="text-slate-600 mb-6">صفحة هبوط واحدة • متجاوبة • زر واتساب</p>
-              <a href="https://wa.me/962786645862?text=أرغب%20في%20طلب%20الباقة%20الأساسية%20(50%20د.أ)" target="_blank" class="block bg-slate-900 text-white py-2.5 rounded-xl font-bold hover:bg-slate-800">اطلب الآن</a>
-            </div>
-            <div class="border-2 border-blue-700 rounded-2xl p-6 text-center shadow-md">
-              <h3 class="text-xl font-bold text-blue-700">الأكثر طلباً</h3>
-              <p class="text-3xl font-extrabold my-4 text-slate-900">100 د.أ</p>
-              <p class="text-slate-600 mb-6">صفحة متكاملة • نموذج طلب • ربط إحصائيات</p>
-              <a href="https://wa.me/962786645862?text=أرغب%20في%20طلب%20باقة%20الأكثر%20طلباً%20(100%20د.أ)" target="_blank" class="block bg-blue-700 text-white py-2.5 rounded-xl font-bold hover:bg-blue-800">اطلب الآن</a>
-            </div>
-            <div class="border border-slate-200 rounded-2xl p-6 text-center">
-              <h3 class="text-xl font-bold">متقدمة</h3>
-              <p class="text-3xl font-extrabold my-4 text-slate-900">180 د.أ</p>
-              <p class="text-slate-600 mb-6">موقع تعريفي (4 صفحات) • SEO أساسي • استضافة</p>
-              <a href="https://wa.me/962786645862?text=أرغب%20في%20طلب%20الباقة%20المتقدمة%20(180%20د.أ)" target="_blank" class="block bg-slate-900 text-white py-2.5 rounded-xl font-bold hover:bg-slate-800">اطلب الآن</a>
-            </div>
-          </div>
+        <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm">
+          <h2 class="text-lg font-bold text-blue-800 mb-2">الباقة الأساسية</h2>
+          <p class="text-3xl font-extrabold text-slate-900 my-2">50 د.أ</p>
+          <p class="text-sm text-slate-600 mb-4">تصميم متجاوب + ربط واتساب + سرعة تحميل عالية.</p>
+          <button onclick="openWhatsApp('أرغب بحجز الباقة الأساسية لصفحة الهبوط (50 د.أ).')" class="w-full bg-slate-900 text-white py-2.5 rounded-xl font-bold text-sm">احجز الباقة</button>
+        </div>
+        <div class="bg-white p-6 rounded-2xl border-2 border-blue-700 shadow-sm">
+          <h2 class="text-lg font-bold text-blue-800 mb-2">الباقة الاحترافية</h2>
+          <p class="text-3xl font-extrabold text-slate-900 my-2">100 د.أ</p>
+          <p class="text-sm text-slate-600 mb-4">صفحة هبوط مخصصة + أقسام مقارنة + تجهيز للنشر على GitHub Pages.</p>
+          <button onclick="openWhatsApp('أرغب بحجز الباقة الاحترافية لصفحة الهبوط (100 د.أ).')" class="w-full bg-blue-700 text-white py-2.5 rounded-xl font-bold text-sm">احجز الباقة</button>
         </div>
       </div>
     </section>
 
     <!-- 2. بورتفوليو -->
-    <section id="portfolio" class="page-section bg-slate-950 text-slate-100 py-14 px-4">
-      <div class="max-w-5xl mx-auto">
-        <div class="text-center pb-12 border-b border-slate-800">
-          <div class="w-24 h-24 mx-auto rounded-full bg-gradient-to-tr from-blue-600 to-emerald-500 flex items-center justify-center text-3xl font-bold mb-6">م</div>
-          <h2 class="text-4xl font-extrabold">معرض الأعمال والخدمات</h2>
-          <p class="text-slate-400 text-lg mt-3 max-w-xl mx-auto">مطور واجهات أمامية ومصمم مواقع ومتاجر إلكترونية. أبني صفحات سريعة، متجاوبة، ومصممة لتحقيق أهداف عملك.</p>
-          <div class="mt-6 flex flex-wrap justify-center gap-4">
-            <a href="https://wa.me/962786645862?text=مرحباً،%20أود%20مناقشة%20مشروع%20جديد" target="_blank" class="bg-emerald-600 hover:bg-emerald-500 px-6 py-2.5 rounded-xl font-semibold transition">تواصل عبر واتساب</a>
-          </div>
+    <section id="page-portfolio" class="page-view hidden space-y-10">
+      <div class="bg-white rounded-3xl p-8 md:p-12 border border-slate-200 shadow-sm flex flex-col md:flex-row items-center justify-between gap-8">
+        <div class="space-y-3 max-w-2xl">
+          <span class="text-xs font-bold bg-indigo-100 text-indigo-800 px-3 py-1 rounded-full">النموذج 2 من 6 • Portfolio</span>
+          <h1 class="text-3xl md:text-4xl font-extrabold text-slate-900">بورتفوليو شخصي أو معرض أعمال لمقاول ومستقل</h1>
+          <p class="text-slate-600 leading-relaxed">
+            يجمع خبراتك، المشاريع المنفذة قبل وبعد، الشهادات، وروابط التواصل في رابط واحد يمكن إرساله للعملاء أو إرفاقه في العروض الفنية.
+          </p>
+          <button onclick="openWhatsApp('مرحباً، أريد تصميم بورتفوليو شخصي لعرض أعمالي وخدماتي.')"
+                  class="bg-indigo-700 hover:bg-indigo-800 text-white font-bold px-6 py-3 rounded-xl transition">
+            اطلب تصميم بورتفوليو
+          </button>
         </div>
-
-        <div class="py-12">
-          <h3 class="text-2xl font-bold mb-8">استكشف النماذج الحية</h3>
-          <div class="grid md:grid-cols-2 gap-6">
-            <div class="bg-slate-900 border border-slate-800 p-6 rounded-2xl hover:border-blue-500 transition">
-              <span class="text-xs bg-blue-900/50 text-blue-300 px-2.5 py-1 rounded-md">صفحة هبوط</span>
-              <h4 class="text-xl font-bold mt-3">صفحة هبوط تسويقية</h4>
-              <p class="text-slate-400 text-sm mt-2">صفحة عالية التحويل لبيع المنتجات أو الخدمات مع باقات أسعار.</p>
-              <button onclick="showTab('landing')" class="mt-4 text-blue-400 hover:underline text-sm font-semibold">معاينة النموذج ←</button>
-            </div>
-            <div class="bg-slate-900 border border-slate-800 p-6 rounded-2xl hover:border-emerald-500 transition">
-              <span class="text-xs bg-emerald-900/50 text-emerald-300 px-2.5 py-1 rounded-md">توثيق تقني</span>
-              <h4 class="text-xl font-bold mt-3">منصة توثيق (Docs)</h4>
-              <p class="text-slate-400 text-sm mt-2">واجهة قراءة واضحة مع قائمة جانبية وأمثلة أكواد منظمة.</p>
-              <button onclick="showTab('docs')" class="mt-4 text-emerald-400 hover:underline text-sm font-semibold">معاينة النموذج ←</button>
-            </div>
-            <div class="bg-slate-900 border border-slate-800 p-6 rounded-2xl hover:border-purple-500 transition">
-              <span class="text-xs bg-purple-900/50 text-purple-300 px-2.5 py-1 rounded-md">موقع إلكتروني</span>
-              <h4 class="text-xl font-bold mt-3">موقع تعريفي لشركة</h4>
-              <p class="text-slate-400 text-sm mt-2">هيكل احترافي لعرض الخدمات، الرؤية، ونموذج التواصل.</p>
-              <button onclick="showTab('company')" class="mt-4 text-purple-400 hover:underline text-sm font-semibold">معاينة النموذج ←</button>
-            </div>
-            <div class="bg-slate-900 border border-slate-800 p-6 rounded-2xl hover:border-amber-500 transition">
-              <span class="text-xs bg-amber-900/50 text-amber-300 px-2.5 py-1 rounded-md">متجر إلكتروني</span>
-              <h4 class="text-xl font-bold mt-3">واجهة متجر (Storefront UI)</h4>
-              <p class="text-slate-400 text-sm mt-2">متجر تفاعلي مع سلة مشتريات وإرسال الطلب عبر واتساب.</p>
-              <button onclick="showTab('store')" class="mt-4 text-amber-400 hover:underline text-sm font-semibold">معاينة النموذج ←</button>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 3. توثيق تقني -->
-    <section id="docs" class="page-section bg-white">
-      <div class="max-w-7xl mx-auto flex flex-col md:flex-row min-h-[75vh]">
-        <aside class="w-full md:w-64 bg-slate-50 border-l border-slate-200 p-6">
-          <h2 class="text-xl font-extrabold text-slate-900 mb-6">دليل المشروع v1.0</h2>
-          <nav class="space-y-2 text-sm">
-            <a href="#doc-intro" class="block px-3 py-2 rounded-lg bg-blue-50 text-blue-700 font-bold">مقدمة</a>
-            <a href="#doc-install" class="block px-3 py-2 rounded-lg hover:bg-slate-200 transition">التثبيت والتشغيل</a>
-            <a href="#doc-deploy" class="block px-3 py-2 rounded-lg hover:bg-slate-200 transition">النشر على GitHub Pages</a>
-          </nav>
-        </aside>
-
-        <div class="flex-1 p-8 md:p-12 max-w-4xl">
-          <div id="doc-intro" class="mb-12">
-            <h3 class="text-3xl font-extrabold text-slate-900 mb-4">مقدمة</h3>
-            <p class="text-slate-600 leading-relaxed">مرحباً بك في التوثيق التقني. هذه الواجهة مصممة لعرض أدلة الاستخدام، خطوات التشغيل، وأمثلة البرمجة بطريقة مرتبة وسهلة القراءة.</p>
-          </div>
-          <div id="doc-install" class="mb-12">
-            <h3 class="text-2xl font-bold text-slate-900 mb-4">التثبيت والتشغيل</h3>
-            <p class="text-slate-600 mb-4">لاستنساخ المستودع محلياً على جهازك، نفّذ الأمر التالي:</p>
-            <pre dir="ltr" class="bg-slate-900 text-emerald-400 p-4 rounded-xl overflow-x-auto text-sm"><code>git clone https://github.com/USERNAME/REPO-NAME.git
-cd REPO-NAME</code></pre>
-          </div>
-          <div id="doc-deploy">
-            <h3 class="text-2xl font-bold text-slate-900 mb-4">النشر على GitHub Pages</h3>
-            <ol class="list-decimal list-inside space-y-2 text-slate-600">
-              <li>ارفع ملف <code>index.html</code> إلى مستودع عام (Public) على GitHub.</li>
-              <li>انتقل إلى <strong>Settings &gt; Pages</strong> داخل المستودع.</li>
-              <li>اختر الفرع <code>main</code> والمجلد الجذري <code>/ (root)</code> ثم اضغط <strong>Save</strong>.</li>
-            </ol>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 4. واجهة أمامية ثابتة / لوحة معلومات -->
-    <section id="dashboard" class="page-section bg-slate-100 py-12 px-4 md:px-10">
-      <div class="max-w-6xl mx-auto">
-        <div class="flex flex-wrap justify-between items-center mb-8 gap-4">
-          <div>
-            <h2 class="text-2xl font-extrabold text-slate-900">لوحة متابعة الأداء</h2>
-            <p class="text-sm text-slate-500">واجهة أمامية ثابتة (Static UI) قابلة للربط بأي API</p>
-          </div>
-          <span class="bg-emerald-100 text-emerald-800 text-xs font-bold px-3 py-1.5 rounded-full">الحالة: نشط</span>
-        </div>
-
-        <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
-          <div class="bg-white p-5 rounded-2xl shadow-sm">
-            <p class="text-sm text-slate-500">إجمالي الزيارات</p>
-            <p class="text-2xl font-extrabold mt-2">12,450</p>
-          </div>
-          <div class="bg-white p-5 rounded-2xl shadow-sm">
-            <p class="text-sm text-slate-500">الطلبات الجديدة</p>
-            <p class="text-2xl font-extrabold mt-2 text-blue-700">84</p>
-          </div>
-          <div class="bg-white p-5 rounded-2xl shadow-sm">
-            <p class="text-sm text-slate-500">معدل التحويل</p>
-            <p class="text-2xl font-extrabold mt-2 text-emerald-600">4.2%</p>
-          </div>
-          <div class="bg-white p-5 rounded-2xl shadow-sm">
-            <p class="text-sm text-slate-500">الإيرادات الشهرية</p>
-            <p class="text-2xl font-extrabold mt-2">3,200 د.أ</p>
-          </div>
-        </div>
-
-        <div class="bg-white rounded-2xl shadow-sm overflow-x-auto">
-          <table class="w-full text-right text-sm">
-            <thead class="bg-slate-50 text-slate-600 border-b border-slate-200">
-              <tr>
-                <th class="p-4">المشروع</th>
-                <th class="p-4">النوع</th>
-                <th class="p-4">الحالة</th>
-                <th class="p-4">التاريخ</th>
-              </tr>
-            </thead>
-            <tbody class="divide-y divide-slate-100">
-              <tr>
-                <td class="p-4 font-bold">صفحة هبوط شركة أ</td>
-                <td class="p-4">Landing Page</td>
-                <td class="p-4"><span class="bg-emerald-100 text-emerald-700 px-2.5 py-1 rounded-md text-xs font-bold">مكتمل</span></td>
-                <td class="p-4 text-slate-500">2026-12-20</td>
-              </tr>
-              <tr>
-                <td class="p-4 font-bold">متجر إلكتروني ب</td>
-                <td class="p-4">Storefront UI</td>
-                <td class="p-4"><span class="bg-amber-100 text-amber-700 px-2.5 py-1 rounded-md text-xs font-bold">قيد المراجعة</span></td>
-                <td class="p-4 text-slate-500">2026-12-28</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-      </div>
-    </section>
-
-    <!-- 5. موقع إلكتروني تعريفي -->
-    <section id="company" class="page-section bg-white">
-      <div class="bg-slate-900 text-white py-20 px-6 text-center">
-        <div class="max-w-3xl mx-auto">
-          <h2 class="text-4xl md:text-5xl font-extrabold leading-tight">نبني حضورك الرقمي باحترافية وجودة عالية</h2>
-          <p class="text-slate-300 mt-6 text-lg">شريكك الموثوق في تنفيذ المشاريع والخدمات بأعلى معايير الدقة والالتزام.</p>
-          <a href="#company-contact" class="inline-block mt-8 bg-blue-600 hover:bg-blue-500 px-8 py-3 rounded-xl font-bold transition">اطلب استشارة مجانية</a>
+        <div class="w-36 h-36 rounded-3xl bg-gradient-to-br from-indigo-600 to-blue-500 text-white flex items-center justify-center text-5xl font-extrabold shrink-0">
+          CV
         </div>
       </div>
 
-      <div class="py-16 px-6 max-w-5xl mx-auto text-center">
-        <h3 class="text-3xl font-bold mb-4">من نحن</h3>
-        <p class="text-slate-600 max-w-2xl mx-auto leading-relaxed">نحن فريق متخصص نساعد الشركات والأفراد على النمو من خلال تقديم حلول عملية ومدروسة تواكب احتياجات السوق المحلي والإقليمي.</p>
-      </div>
-
-      <div class="py-16 px-6 bg-slate-50">
-        <div class="max-w-6xl mx-auto">
-          <h3 class="text-3xl font-bold text-center mb-12">خدماتنا</h3>
-          <div class="grid md:grid-cols-3 gap-6">
-            <div class="bg-white p-6 rounded-2xl shadow-sm">
-              <h4 class="text-xl font-bold mb-2">الاستشارات والتخطيط</h4>
-              <p class="text-slate-600 text-sm">دراسة احتياجات مشروعك ووضع خطة تنفيذ واضحة ومحددة المدة.</p>
-            </div>
-            <div class="bg-white p-6 rounded-2xl shadow-sm">
-              <h4 class="text-xl font-bold mb-2">التنفيذ والإشراف</h4>
+      <div class="grid md:grid-cols-2 gap-6">
+        <div class="bg-white p-6 rounded-2xl border border-slate-200">
+          <h2 class="text-lg font-bold text-slate-900 mb-3">ماذا يمكن عمله في البورتفوليو؟</h2>
